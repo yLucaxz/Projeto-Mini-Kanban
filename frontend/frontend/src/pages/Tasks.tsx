@@ -16,6 +16,10 @@ type Task = {
 export function Tasks() {
   const [tasks, setTasks] = useState<Task[]>([])
   const [newTask, setNewTask] = useState('')
+
+  const [editingTaskId, setEditingTaskId] = useState<number | null>(null)
+  const [editingTitle, setEditingTitle] = useState('')
+
   const navigate = useNavigate()
 
   /* ===== LOAD TASKS ===== */
@@ -46,9 +50,7 @@ export function Tasks() {
   /* ===== DELETE ===== */
 
   async function handleDeleteTask(taskId: number) {
-    const confirmDelete = window.confirm('Deseja excluir essa task?')
-    if (!confirmDelete) return
-
+    if (!window.confirm('Deseja excluir essa task?')) return
     await api.delete(`/tasks/${taskId}`)
     loadTasks()
   }
@@ -63,27 +65,61 @@ export function Tasks() {
     loadTasks()
   }
 
+  /* ===== EDIT TITLE ===== */
+
+  function startEditing(task: Task) {
+    setEditingTaskId(task.id)
+    setEditingTitle(task.title)
+  }
+
+  async function saveTitle(taskId: number) {
+    if (!editingTitle.trim()) {
+      setEditingTaskId(null)
+      return
+    }
+
+    await api.patch(`/tasks/${taskId}`, {
+      title: editingTitle,
+    })
+
+    setEditingTaskId(null)
+    setEditingTitle('')
+    loadTasks()
+  }
+
   /* ===== FILTERS ===== */
 
   const todoTasks = tasks.filter(t => t.status === 'TODO')
   const doingTasks = tasks.filter(t => t.status === 'DOING')
   const doneTasks = tasks.filter(t => t.status === 'DONE')
 
+  const columns: {
+    status: Task['status']
+    tasks: Task[]
+    title: string
+  }[] = [
+    { status: 'TODO', tasks: todoTasks, title: 'A Fazer' },
+    { status: 'DOING', tasks: doingTasks, title: 'Em Progresso' },
+    { status: 'DONE', tasks: doneTasks, title: 'Concluído' },
+  ]
+
   /* ===== RENDER ===== */
 
   return (
     <div className="tasks-container">
-      {/* HEADER */}
       <div className="tasks-header">
-        <button onClick={() => navigate('/login')} className="back-button">
+        <button
+          onClick={() => {
+            localStorage.removeItem('token')
+            navigate('/login')
+          }}
+        >
           ← Sair
         </button>
 
         <h1>Mini Kanban</h1>
       </div>
 
-
-      {/* NEW TASK */}
       <div className="new-task">
         <input
           placeholder="Nova task"
@@ -93,93 +129,69 @@ export function Tasks() {
         <button onClick={handleCreateTask}>Adicionar</button>
       </div>
 
-      {/* COLUMNS */}
       <div className="columns">
-        {/* TODO */}
-        <div className="column">
-          <h2>A Fazer</h2>
-          {todoTasks.map(task => (
-            <div key={task.id} className="card">
-              <span>{task.title}</span>
+        {columns.map(column => (
+          <div key={column.status} className="column">
+            <h2>{column.title}</h2>
 
-              <div className="actions">
-                <button
-                  onClick={() =>
-                    handleChangeStatus(task.id, 'DOING')
-                  }
-                >
-                  ▶
-                </button>
+            {column.tasks.map(task => (
+              <div key={task.id} className="card">
+                {editingTaskId === task.id ? (
+                  <input
+                    value={editingTitle}
+                    autoFocus
+                    onChange={e => setEditingTitle(e.target.value)}
+                    onBlur={() => saveTitle(task.id)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter') saveTitle(task.id)
+                      if (e.key === 'Escape') setEditingTaskId(null)
+                    }}
+                  />
+                ) : (
+                  <span onDoubleClick={() => startEditing(task)}>
+                    {task.title}
+                  </span>
+                )}
 
-                <button
-                  onClick={() => handleDeleteTask(task.id)}
-                >
-                  🗑️
-                </button>
+                <div className="actions">
+                  {column.status !== 'TODO' && (
+                    <button
+                      onClick={() =>
+                        handleChangeStatus(task.id, 'TODO')
+                      }
+                    >
+                      ⬅
+                    </button>
+                  )}
+
+                  {column.status === 'TODO' && (
+                    <button
+                      onClick={() =>
+                        handleChangeStatus(task.id, 'DOING')
+                      }
+                    >
+                      ▶
+                    </button>
+                  )}
+
+                  {column.status === 'DOING' && (
+                    <button
+                      onClick={() =>
+                        handleChangeStatus(task.id, 'DONE')
+                      }
+                    >
+                      ✔
+                    </button>
+                  )}
+
+                  <button onClick={() => handleDeleteTask(task.id)}>
+                    🗑️
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* DOING */}
-        <div className="column">
-          <h2>Em Progresso</h2>
-          {doingTasks.map(task => (
-            <div key={task.id} className="card">
-              <span>{task.title}</span>
-
-              <div className="actions">
-                <button
-                  onClick={() =>
-                    handleChangeStatus(task.id, 'TODO')
-                  }
-                >
-                  ⬅
-                </button>
-
-                <button
-                  onClick={() =>
-                    handleChangeStatus(task.id, 'DONE')
-                  }
-                >
-                  ✔
-                </button>
-
-                <button
-                  onClick={() => handleDeleteTask(task.id)}
-                >
-                  🗑️
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* DONE */}
-        <div className="column">
-          <h2>Concluído</h2>
-          {doneTasks.map(task => (
-            <div key={task.id} className="card">
-              <span>{task.title}</span>
-
-              <div className="actions">
-                <button
-                  onClick={() =>
-                    handleChangeStatus(task.id, 'DOING')
-                  }
-                >
-                  ⬅
-                </button>
-
-                <button
-                  onClick={() => handleDeleteTask(task.id)}
-                >
-                  🗑️
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   )

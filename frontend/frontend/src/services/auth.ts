@@ -32,3 +32,12 @@ export function isAuthenticated(): boolean {
 export function logout() {
   localStorage.removeItem(TOKEN_KEY)
 }
+
+export async function register(email: string, password: string) {
+  const response = await api.post('/auth/register', {
+    email,
+    password,
+  })
+
+  return response.data
+}
