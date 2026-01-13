@@ -2,7 +2,6 @@ import {
   Body,
   Controller,
   Post,
-  BadRequestException,
 } from '@nestjs/common'
 import { AuthService } from './auth.service'
 import { RegisterDto } from './dto/register.dto'
@@ -13,28 +12,12 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  register(@Body() dto: RegisterDto) {
-    const { email, password } = dto
-
-    if (!email || !password) {
-      throw new BadRequestException(
-        'Email e password são obrigatórios',
-      )
-    }
-
+  async register(@Body() dto: RegisterDto) {
     return this.authService.register(dto)
   }
 
   @Post('login')
-  login(@Body() dto: LoginDto) {
-    const { email, password } = dto
-
-    if (!email || !password) {
-      throw new BadRequestException(
-        'Email e password são obrigatórios',
-      )
-    }
-
+  async login(@Body() dto: LoginDto) {
     return this.authService.login(dto)
   }
 }

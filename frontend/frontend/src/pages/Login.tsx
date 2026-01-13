@@ -1,50 +1,66 @@
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { login } from '../services/auth'
+import { useNavigate } from 'react-router-dom'
+import api from '../services/api'
+import '../styles/Auth.css'
 
 export function Login() {
-  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+
+  const navigate = useNavigate()
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
 
     try {
-      const data = await login(email, password)
+      const response = await api.post('/auth/login', {
+        email,
+        password,
+      })
 
-      localStorage.setItem('token', data.token)
+      // ✅ salva o token correto
+      localStorage.setItem('token', response.data.access_token)
 
+      // ✅ navega após login
       navigate('/tasks')
-    } catch (err) {
+    } catch (error) {
+      console.error(error)
       alert('Email ou senha inválidos')
     }
   }
 
   return (
-    <form onSubmit={handleLogin}>
-      <h1>Login</h1>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h1>Login</h1>
 
-      <input
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="Email"
-      />
+        <form onSubmit={handleLogin}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            required
+          />
 
-      <input
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        placeholder="Senha"
-      />
+          <input
+            type="password"
+            placeholder="Senha"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+          />
 
-      <button type="submit">Entrar</button>
+          <button type="submit">Entrar</button>
+        </form>
 
-      {/* LINK PARA REGISTRO */}
-      <p style={{ marginTop: '1rem' }}>
-        Não tem uma conta?{' '}
-        <Link to="/register">Criar conta</Link>
-      </p>
-    </form>
+        <p>
+          Não tem conta?
+          <span onClick={() => navigate('/register')}>
+            Criar conta
+          </span>
+        </p>
+      </div>
+    </div>
   )
 }

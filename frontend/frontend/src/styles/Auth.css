@@ -1,0 +1,126 @@
+/* ================= AUTH PAGE ================= */
+
+.auth-container {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: radial-gradient(
+    circle at top,
+    #101018 0%,
+    #0b0b11 60%
+  );
+
+  color: white;
+}
+
+
+/* ================= CARD ================= */
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+
+  background: linear-gradient(
+    145deg,
+    #16161f,
+    #12121a
+  );
+
+  padding: 40px 36px;
+  border-radius: 20px;
+
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+
+  animation: fadeIn 0.4s ease;
+}
+
+/* ================= TITLE ================= */
+
+.auth-card h1 {
+  text-align: center;
+  margin-bottom: 28px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* ================= FORM ================= */
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-card input {
+  background: #1c1c25;
+  border: 1px solid #2a2a38;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: white;
+}
+
+.auth-card input::placeholder {
+  color: #a1a1aa;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #7c6cff;
+}
+
+/* ================= BUTTON ================= */
+
+.auth-card button {
+  margin-top: 10px;
+  background: #7c6cff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.auth-card button:hover {
+  filter: brightness(1.1);
+}
+
+/* ================= FOOTER ================= */
+
+.auth-card p {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: #a1a1aa;
+}
+
+.auth-card span {
+  margin-left: 6px;
+  color: #7c6cff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.auth-card span:hover {
+  text-decoration: underline;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

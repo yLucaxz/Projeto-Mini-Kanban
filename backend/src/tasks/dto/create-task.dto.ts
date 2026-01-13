@@ -1,11 +1,15 @@
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator'
+import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { TaskStatus } from '@prisma/client';
 
 export class CreateTaskDto {
   @IsString()
-  @IsNotEmpty()
-  title: string
+  title: string;
 
   @IsString()
   @IsOptional()
-  description?: string
+  description?: string;
+
+  @IsEnum(TaskStatus)
+  @IsOptional()
+  status?: TaskStatus;
 }

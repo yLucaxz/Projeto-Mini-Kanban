@@ -12,20 +12,22 @@ import { LoginDto } from './dto/login.dto'
 @Injectable()
 export class AuthService {
   constructor(
-    private prisma: PrismaService,
-    private jwtService: JwtService,
+    private readonly prisma: PrismaService,
+    private readonly jwtService: JwtService,
   ) {}
 
+  // =========================
   // 🔐 REGISTER
+  // =========================
   async register(dto: RegisterDto) {
-    const { email, password } = dto
+    const { email, password, name } = dto
 
     const userExists = await this.prisma.user.findUnique({
       where: { email },
     })
 
     if (userExists) {
-      throw new ConflictException('User already exists')
+      throw new ConflictException('Usuário já existe')
     }
 
     const hashedPassword = await bcrypt.hash(password, 10)
@@ -34,6 +36,7 @@ export class AuthService {
       data: {
         email,
         password: hashedPassword,
+        name,
       },
     })
 
@@ -43,7 +46,9 @@ export class AuthService {
     }
   }
 
+  // =========================
   // 🔑 LOGIN
+  // =========================
   async login(dto: LoginDto) {
     const { email, password } = dto
 
@@ -52,17 +57,17 @@ export class AuthService {
     })
 
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials')
+      throw new UnauthorizedException('Credenciais inválidas')
     }
 
     const passwordMatch = await bcrypt.compare(password, user.password)
 
     if (!passwordMatch) {
-      throw new UnauthorizedException('Invalid credentials')
+      throw new UnauthorizedException('Credenciais inválidas')
     }
 
     const payload = {
-      sub: user.id,
+      sub: user.id,       // ⚠️ ESSENCIAL
       email: user.email,
     }
 

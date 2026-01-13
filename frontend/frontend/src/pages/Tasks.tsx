@@ -106,9 +106,13 @@ export function Tasks() {
   /* ===== RENDER ===== */
 
   return (
-    <div className="tasks-container">
+  <div className="tasks-container">
+    <div className="kanban-wrapper">
+
+      {/* HEADER */}
       <div className="tasks-header">
         <button
+          className="back-button"
           onClick={() => {
             localStorage.removeItem('token')
             navigate('/login')
@@ -120,6 +124,7 @@ export function Tasks() {
         <h1>Mini Kanban</h1>
       </div>
 
+      {/* NEW TASK */}
       <div className="new-task">
         <input
           placeholder="Nova task"
@@ -129,6 +134,7 @@ export function Tasks() {
         <button onClick={handleCreateTask}>Adicionar</button>
       </div>
 
+      {/* COLUMNS */}
       <div className="columns">
         {columns.map(column => (
           <div key={column.status} className="column">
@@ -193,6 +199,8 @@ export function Tasks() {
           </div>
         ))}
       </div>
+
     </div>
-  )
+  </div>
+)
 }

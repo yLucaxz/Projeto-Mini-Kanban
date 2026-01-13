@@ -8,14 +8,13 @@ import {
   Post,
   Query,
   UseGuards,
-  ParseIntPipe,
-} from '@nestjs/common';
-import { TasksService } from './tasks.service';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { GetUser } from '../auth/decorators/get-user.decorator';
-import { CreateTaskDto } from './dto/create-task.dto';
-import { UpdateTaskDto } from './dto/update-task.dto';
-import { PaginationDto } from './dto/pagination.dto';
+} from '@nestjs/common'
+import { TasksService } from './tasks.service'
+import { JwtAuthGuard } from '../auth/jwt-auth.guard'
+import { GetUser } from '../auth/decorators/get-user.decorator'
+import { CreateTaskDto } from './dto/create-task.dto'
+import { UpdateTaskDto } from './dto/update-task.dto'
+import { PaginationDto } from './dto/pagination.dto'
 
 @UseGuards(JwtAuthGuard)
 @Controller('tasks')
@@ -27,7 +26,7 @@ export class TasksController {
     @GetUser() user: { id: number },
     @Body() dto: CreateTaskDto,
   ) {
-    return this.tasksService.create(user.id, dto);
+    return this.tasksService.create(user.id, dto)
   }
 
   @Get()
@@ -35,23 +34,24 @@ export class TasksController {
     @GetUser() user: { id: number },
     @Query() pagination: PaginationDto,
   ) {
-    return this.tasksService.findAll(user.id, pagination);
+    return this.tasksService.findAll(user.id, pagination)
   }
 
- @Patch(':id')
-update(
-  @GetUser() user: { id: number },
-  @Param('id', ParseIntPipe) id: number, // ✅ number
-  @Body() dto: UpdateTaskDto,
-) {
-  return this.tasksService.update(user.id, id, dto);
-}
+  @Patch(':id')
+  update(
+    @GetUser() user: { id: number },
+    @Param('id') id: string, // ✅ UUID
+    @Body() dto: UpdateTaskDto,
+  ) {
+    return this.tasksService.update(user.id, id, dto)
+  }
 
   @Delete(':id')
   remove(
     @GetUser() user: { id: number },
-    @Param('id', ParseIntPipe) id: number, // 👈 AQUI
+    @Param('id') id: string, // ✅ UUID
   ) {
-    return this.tasksService.remove(user.id, id);
+    return this.tasksService.remove(user.id, id)
   }
 }
+

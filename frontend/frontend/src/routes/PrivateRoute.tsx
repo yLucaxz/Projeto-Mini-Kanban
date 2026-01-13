@@ -1,11 +1,15 @@
-import type { ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
-import { isAuthenticated } from '../services/auth'
 
-type Props = {
-  children: ReactNode
+interface PrivateRouteProps {
+  children: JSX.Element
 }
 
-export function PrivateRoute({ children }: Props) {
-  return isAuthenticated() ? children : <Navigate to="/login" />
+export function PrivateRoute({ children }: PrivateRouteProps) {
+  const token = localStorage.getItem('token')
+
+  if (!token) {
+    return <Navigate to="/login" replace />
+  }
+
+  return children
 }

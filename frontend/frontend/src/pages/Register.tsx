@@ -1,61 +1,69 @@
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
+import '../styles/Auth.css'
 
 export function Register() {
-  const navigate = useNavigate()
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [loading, setLoading] = useState(false)
+
+  const navigate = useNavigate()
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault()
 
     try {
-      setLoading(true)
-
       await api.post('/auth/register', {
+        name,
         email,
         password,
       })
 
-      alert('Cadastro realizado com sucesso!')
+      alert('Conta criada com sucesso!')
       navigate('/login')
-    } catch (error) {
-      alert('Erro ao cadastrar. Verifique email e senha.')
-    } finally {
-      setLoading(false)
+    } catch {
+      alert('Erro ao criar conta')
     }
   }
 
   return (
-    <form onSubmit={handleRegister}>
-      <h1>Cadastro</h1>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h1>Criar conta</h1>
 
-      <input
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="Email"
-        type="email"
-        required
-      />
+        <form onSubmit={handleRegister}>
+          <input
+            type="text"
+            placeholder="Nome"
+            value={name}
+            onChange={e => setName(e.target.value)}
+          />
 
-      <input
-        value={password}
-        onChange={e => setPassword(e.target.value)}
-        placeholder="Senha (mín. 6 caracteres)"
-        type="password"
-        minLength={6}
-        required
-      />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+          />
 
-      <button type="submit" disabled={loading}>
-        {loading ? 'Cadastrando...' : 'Cadastrar'}
-      </button>
+          <input
+            type="password"
+            placeholder="Senha"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+          />
 
-      <p>
-        Já tem conta? <Link to="/login">Fazer login</Link>
-      </p>
-    </form>
+          <button type="submit">Cadastrar</button>
+        </form>
+
+        <p>
+          Já tem conta?
+          <span onClick={() => navigate('/login')}>
+            Fazer login
+          </span>
+        </p>
+      </div>
+    </div>
   )
 }

@@ -7,7 +7,7 @@ import { PrivateRoute } from './PrivateRoute'
 export function AppRoutes() {
   return (
     <Routes>
-      {/* Página inicial */}
+      {/* Redirecionamento inicial */}
       <Route path="/" element={<Navigate to="/login" replace />} />
 
       {/* Públicas */}
@@ -29,5 +29,3 @@ export function AppRoutes() {
     </Routes>
   )
 }
-
-

@@ -24,16 +24,14 @@ model User {
   tasks     Task[]
 }
 
-
-
 model Task {
-  id          Int        @id @default(autoincrement())
+  id          String     @id @default(uuid())
   title       String
   description String?
   status      TaskStatus @default(TODO)
-  userId      Int
-  user        User       @relation(fields: [userId], references: [id])
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-}
 
+  userId      Int        // ✅ CORRETO
+  user        User       @relation(fields: [userId], references: [id])
+
+  createdAt   DateTime   @default(now())
+}
