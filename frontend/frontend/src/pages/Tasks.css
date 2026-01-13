@@ -1,0 +1,64 @@
+.tasks-container {
+  padding: 32px;
+  color: #fff;
+}
+
+.new-task {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.new-task input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.new-task button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.columns {
+  display: flex;
+  gap: 24px;
+}
+
+.column {
+  flex: 1;
+  background: #f4f4f4;
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 400px;
+}
+
+.column h2 {
+  text-align: center;
+  color: #111;
+  margin-bottom: 16px;
+}
+
+.card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  cursor: grab;
+  color: #111;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:active {
+  cursor: grabbing;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
