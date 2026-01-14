@@ -10,11 +10,11 @@ async function bootstrap() {
     credentials: true,
   })
 
-  // 🔐 Validação global (OBRIGATÓRIO)
+  
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true,           // remove campos extras
-      forbidNonWhitelisted: true // bloqueia campos não permitidos
+      whitelist: true,           
+      forbidNonWhitelisted: true 
     }),
   )
 

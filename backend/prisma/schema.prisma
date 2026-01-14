@@ -30,7 +30,7 @@ model Task {
   description String?
   status      TaskStatus @default(TODO)
 
-  userId      Int        // ✅ CORRETO
+  userId      Int       
   user        User       @relation(fields: [userId], references: [id])
 
   createdAt   DateTime   @default(now())

@@ -15,7 +15,7 @@ export async function login(email: string, password: string) {
 
   const { access_token } = response.data
 
-  // 🔑 SALVA TOKEN
+  
   localStorage.setItem(TOKEN_KEY, access_token)
 
   return response.data

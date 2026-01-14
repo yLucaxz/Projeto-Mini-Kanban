@@ -18,10 +18,10 @@ export function Login() {
         password,
       })
 
-      // ✅ salva o token correto
+      
       localStorage.setItem('token', response.data.access_token)
 
-      // ✅ navega após login
+      
       navigate('/tasks')
     } catch (error) {
       console.error(error)

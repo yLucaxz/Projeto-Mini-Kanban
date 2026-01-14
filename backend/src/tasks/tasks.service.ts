@@ -14,7 +14,7 @@ export class TasksService {
         title: dto.title,
         description: dto.description,
         status: dto.status ?? 'TODO',
-        userId, // number
+        userId, 
       },
     })
   }
@@ -30,7 +30,7 @@ export class TasksService {
     })
   }
 
-  // ✅ taskId STRING (UUID)
+  
   async update(
     userId: number,
     taskId: string,
@@ -38,7 +38,7 @@ export class TasksService {
   ) {
     const task = await this.prisma.task.findFirst({
       where: {
-        id: taskId,
+        id: +taskId,
         userId,
       },
     })
@@ -48,16 +48,16 @@ export class TasksService {
     }
 
     return this.prisma.task.update({
-      where: { id: taskId },
+      where: { id: +taskId },
       data: dto,
     })
   }
 
-  // ✅ taskId STRING (UUID)
+ 
   async remove(userId: number, taskId: string) {
     const task = await this.prisma.task.findFirst({
       where: {
-        id: taskId,
+        id: +taskId,
         userId,
       },
     })
@@ -67,7 +67,7 @@ export class TasksService {
     }
 
     return this.prisma.task.delete({
-      where: { id: taskId },
+      where: { id: +taskId },
     })
   }
 }
